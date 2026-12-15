@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #faf5ea;
+  --color-paper: #fffdf7;
+  --color-sand: #f3ead8;
+  --color-line: #e2d5bf;
+  --color-ink: #392e28;
+  --color-soft: #6b5a50;
+  --color-terracotta: #c47856;
+  --color-clay: #94492b; /* terracotta, dark enough for text and buttons */
+  --color-olive: #747d50;
+  --color-moss: #4f5734; /* olive, dark enough for text and buttons */
+  --color-marigold: #e9ae48;
+  --color-pink: #e6a1b3;
+  --color-lavender: #a29ac5;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
+}
+
+html {
+  background: var(--color-canvas);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-clay);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--color-marigold);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .sh-wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  .sh-section {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+  @media (min-width: 768px) {
+    .sh-wrap {
+      padding-inline: 36px;
+    }
+  }
+
+  /* Fraunces with its soft, slightly wonky cut: warm rather than formal. */
+  .sh-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-weight: 560;
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+  }
+  .sh-h1 {
+    font-size: clamp(2.9rem, 8.4vw, 6.1rem);
+    line-height: 0.96;
+  }
+  .sh-h2 {
+    font-size: clamp(2.2rem, 5.2vw, 3.9rem);
+  }
+  .sh-h3 {
+    font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+  }
+  .sh-hand {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .sh-lead {
+    font-size: clamp(1.08rem, 1.6vw, 1.25rem);
+    color: var(--color-soft);
+    max-width: 46ch;
+  }
+
+  /* Cut by hand: no two corners match. */
+  .sh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 12px 28px;
+    font-weight: 650;
+    font-size: 1.02rem;
+    line-height: 1.2;
+    text-align: center;
+    border: 2px solid transparent;
+    border-radius: 30px 24px 32px 22px / 24px 32px 22px 30px;
+    cursor: pointer;
+    transition: border-radius 0.35s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .sh-btn:hover:not(:disabled) {
+    border-radius: 22px 32px 24px 30px / 30px 22px 32px 24px;
+  }
+  .sh-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .sh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .sh-btn-main {
+    background: var(--color-clay);
+    color: var(--color-canvas);
+  }
+  .sh-btn-main:hover:not(:disabled) {
+    background: #7d3b21;
+  }
+  .sh-btn-dark {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+  .sh-btn-line {
+    border-color: currentColor;
+    color: inherit;
+  }
+  .sh-btn-line:hover:not(:disabled) {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-canvas);
+  }
+  .sh-btn-quiet {
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+  .sh-btn-sm {
+    min-height: 44px;
+    padding: 8px 18px;
+    font-size: 0.95rem;
+  }
+
+  .sh-link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-terracotta);
+    text-underline-offset: 4px;
+    font-weight: 600;
+  }
+  .sh-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Color blocks. Text on each one is checked for contrast. */
+  .sh-terracotta { background-color: var(--color-terracotta); }
+  .sh-olive { background-color: var(--color-olive); }
+  .sh-marigold { background-color: var(--color-marigold); }
+  .sh-pink { background-color: var(--color-pink); }
+  .sh-lavender { background-color: var(--color-lavender); }
+
+  /* Scalloped hem under a block. Set --hem to the block's color. */
+  .sh-hem {
+    position: relative;
+  }
+  .sh-hem::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - 1px);
+    height: 17px;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle at 17px 0, var(--hem) 16.4px, transparent 17px) 0 0 / 34px 17px repeat-x;
+  }
+  .sh-hem-top::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 1px);
+    height: 17px;
+    pointer-events: none;
+    background: radial-gradient(circle at 17px 17px, var(--hem) 16.4px, transparent 17px) 0 0 / 34px 17px repeat-x;
+  }
+
+  /* The home page already ends on the signup, so its footer skips the second one. */
+  body:has(#good-things) .sh-foot-news {
+    display: none;
+  }
+
+  .sh-card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 26px;
+    padding: 24px;
+  }
+
+  .sh-lift .sh-art {
+    transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .sh-lift:hover .sh-art {
+    transform: rotate(-3deg) scale(1.05);
+  }
+
+  .sh-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 14px 11px 15px 10px;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 0.84rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .sh-label {
+    display: block;
+    font-weight: 650;
+    font-size: 0.97rem;
+    margin-bottom: 6px;
+  }
+  .sh-hint {
+    color: var(--color-soft);
+    font-size: 0.9rem;
+  }
+  .sh-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    background: var(--color-paper);
+    border: 1.5px solid #8a7869;
+    border-radius: 16px 14px 17px 13px;
+    color: var(--color-ink);
+    font-size: 16px; /* 16px stops iPhone zoom on focus */
+    font-family: inherit;
+  }
+  textarea.sh-input {
+    min-height: 120px;
+    resize: vertical;
+  }
+  .sh-input:focus {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 0;
+    border-color: var(--color-ink);
+  }
+  .sh-check {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--color-clay);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .sh-prose p {
+    margin-bottom: 1em;
+  }
+  .sh-prose h2 {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 1.6em 0 0.4em;
+  }
+
+  .sh-flash {
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: #e6ead7;
+    color: #3c4426;
+    font-weight: 600;
+  }
+  .sh-flash-err {
+    background: #f7dcd0;
+    color: #7a2f14;
+  }
+
+  .sh-status {
+    display: inline-flex;
+    padding: 3px 11px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 650;
+    white-space: nowrap;
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+  .sh-status-good { background: #dfe5cb; color: #3c4426; }
+  .sh-status-wait { background: #f9e3b4; color: #57400c; }
+  .sh-status-hot { background: #f5cfbf; color: #7a2f14; }
+
+  .sh-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.96rem;
+  }
+  .sh-table th {
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-soft);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .sh-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+
+  .sh-spin {
+    transform-origin: 200px 200px;
+    animation: sh-spin 90s linear infinite;
+  }
+  .sh-sway {
+    animation: sh-sway 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sh-sway {
+  from {
+    rotate: -1.5deg;
+  }
+  to {
+    rotate: 1.5deg;
+  }
+}
+@keyframes sh-rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+/* Sections ease in as they scroll into view, only where the browser can do it without script. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sh-rise {
+      animation: sh-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

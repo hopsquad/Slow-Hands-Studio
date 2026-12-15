@@ -1,0 +1,22 @@
+/node_modules
+/.next/
+/out/
+/build
+/coverage
+.DS_Store
+*.pem
+npm-debug.log*
+
+# env files
+.env*
+!.env.example
+
+*.tsbuildinfo
+next-env.d.ts
+
+# internal notes
+notes.md
+commit-msg.txt
+
+# drop folder for raw photos and brand files
+/brand-inbox/

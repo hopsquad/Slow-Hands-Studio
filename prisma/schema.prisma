@@ -1,0 +1,323 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PublishStatus {
+  draft
+  published
+  archived
+}
+
+enum Currency {
+  USD
+  MXN
+}
+
+// pending holds seats until holdExpiresAt while the guest pays; only confirmed keeps them.
+enum BookingStatus {
+  pending
+  confirmed
+  cancelled
+  expired
+}
+
+enum ProductKind {
+  one_of_a_kind
+  limited
+  standard
+  made_to_order
+  commission
+}
+
+// requested: asked for while online payment is off. It holds no stock until marked paid.
+enum OrderStatus {
+  pending
+  requested
+  paid
+  fulfilled
+  cancelled
+  expired
+}
+
+enum InquiryKind {
+  private_event
+  commission
+  contact
+}
+
+enum InquiryStatus {
+  new
+  contacted
+  quoted
+  confirmed
+  closed
+}
+
+enum MessageStatus {
+  sent
+  logged
+  failed
+}
+
+// Key-value store for everything edited in the admin: business info, words, features, message wording, keys.
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// Photos are resized to three widths on upload and kept in Postgres, so the app needs no file volume.
+model Media {
+  id        String   @id @default(cuid())
+  alt       String   @default("")
+  width     Int
+  height    Int
+  small     Bytes
+  medium    Bytes
+  large     Bytes
+  inGallery Boolean  @default(false)
+  sort      Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([inGallery, sort])
+}
+
+model Workshop {
+  id                 String          @id @default(cuid())
+  slug               String          @unique
+  title              String
+  summary            String          @default("")
+  description        String          @default("")
+  art                String          @default("sun") // illustration shown until a photo is added
+  color              String          @default("terracotta")
+  photoIds           String[] // the first one is the cover
+  startsAt           DateTime
+  endsAt             DateTime
+  timezone           String          @default("America/Tijuana")
+  venue              String          @default("") // public
+  address            String          @default("") // shown only to guests with a saved spot
+  priceCents         Int             @default(0)
+  currency           Currency        @default(USD)
+  priceNote          String          @default("")
+  capacity           Int             @default(12)
+  included           String          @default("") // one per line
+  requirements       String          @default("")
+  bookingDeadline    DateTime?
+  cancellationPolicy String          @default("")
+  status             PublishStatus   @default(draft)
+  sample             Boolean         @default(false)
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  bookings           Booking[]
+  waitlist           WaitlistEntry[]
+
+  @@index([status, startsAt])
+}
+
+model Customer {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String
+  phone     String    @default("")
+  notes     String    @default("")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  bookings  Booking[]
+  orders    Order[]
+  inquiries Inquiry[]
+}
+
+model Booking {
+  id                    String        @id @default(cuid())
+  ref                   String        @unique
+  token                 String
+  requestKey            String        @unique // one per open form, so a double submit returns the same booking
+  workshopId            String
+  workshop              Workshop      @relation(fields: [workshopId], references: [id])
+  customerId            String
+  customer              Customer      @relation(fields: [customerId], references: [id])
+  seats                 Int
+  notes                 String        @default("")
+  status                BookingStatus @default(pending)
+  amountCents           Int
+  currency              Currency
+  holdExpiresAt         DateTime?
+  paidAt                DateTime?
+  paidCents             Int?
+  paidMethod            String        @default("")
+  stripeSessionId       String        @default("")
+  stripePaymentIntentId String        @default("")
+  refundedAt            DateTime?
+  refundedCents         Int?
+  adminNotes            String        @default("")
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  @@index([workshopId, status])
+  @@index([createdAt])
+}
+
+model WaitlistEntry {
+  id         String   @id @default(cuid())
+  workshopId String
+  workshop   Workshop @relation(fields: [workshopId], references: [id], onDelete: Cascade)
+  name       String
+  email      String
+  seats      Int      @default(1)
+  createdAt  DateTime @default(now())
+
+  @@unique([workshopId, email])
+}
+
+model Product {
+  id            String           @id @default(cuid())
+  slug          String           @unique
+  title         String
+  collection    String           @default("")
+  summary       String           @default("")
+  description   String           @default("")
+  kind          ProductKind      @default(one_of_a_kind)
+  art           String           @default("flower")
+  color         String           @default("marigold")
+  photoIds      String[]
+  priceCents    Int? // null shows "Price on request"
+  currency      Currency         @default(USD)
+  stock         Int              @default(1) // ignored for made_to_order and commission
+  leadTime      String           @default("")
+  pickup        Boolean          @default(true)
+  ships         Boolean          @default(false)
+  shippingCents Int              @default(0)
+  featured      Boolean          @default(true)
+  status        PublishStatus    @default(draft)
+  sample        Boolean          @default(false)
+  sort          Int              @default(0)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  variants      ProductVariant[]
+  items         OrderItem[]
+
+  @@index([status, sort])
+}
+
+model ProductVariant {
+  id         String      @id @default(cuid())
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name       String
+  priceCents Int? // null uses the product price
+  stock      Int         @default(1)
+  sort       Int         @default(0)
+  items      OrderItem[]
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  ref                   String      @unique
+  token                 String
+  requestKey            String      @unique
+  customerId            String
+  customer              Customer    @relation(fields: [customerId], references: [id])
+  status                OrderStatus @default(pending)
+  fulfilment            String      @default("pickup") // pickup | ship
+  shipTo                String      @default("")
+  shippingCents         Int         @default(0)
+  totalCents            Int
+  currency              Currency
+  notes                 String      @default("")
+  sample                Boolean     @default(false)
+  holdExpiresAt         DateTime?
+  paidAt                DateTime?
+  paidCents             Int?
+  paidMethod            String      @default("")
+  stripeSessionId       String      @default("")
+  stripePaymentIntentId String      @default("")
+  refundedAt            DateTime?
+  refundedCents         Int?
+  adminNotes            String      @default("")
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  items                 OrderItem[]
+
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id        String          @id @default(cuid())
+  orderId   String
+  order     Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variantId String?
+  variant   ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  name      String // as sold
+  qty       Int
+  unitCents Int
+
+  @@index([productId])
+}
+
+model Inquiry {
+  id         String        @id @default(cuid())
+  kind       InquiryKind
+  status     InquiryStatus @default(new)
+  customerId String
+  customer   Customer      @relation(fields: [customerId], references: [id])
+  eventDate  String        @default("") // YYYY-MM-DD
+  guests     Int?
+  location   String        @default("")
+  topic      String        @default("") // workshop type, occasion or the piece they asked about
+  message    String        @default("")
+  adminNotes String        @default("")
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  quote     String
+  name      String
+  context   String   @default("")
+  visible   Boolean  @default(true)
+  sort      Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Subscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  token          String    @unique
+  source         String    @default("site")
+  unsubscribedAt DateTime?
+  createdAt      DateTime  @default(now())
+}
+
+// Every email the site sends, or would have sent while email is not connected.
+model Message {
+  id        String        @id @default(cuid())
+  to        String
+  template  String
+  about     String        @default("") // booking or order reference
+  subject   String
+  body      String
+  status    MessageStatus
+  error     String        @default("")
+  createdAt DateTime      @default(now())
+
+  @@index([createdAt])
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  ip        String
+  ok        Boolean
+  createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
+}
