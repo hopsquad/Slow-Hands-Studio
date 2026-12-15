@@ -57,31 +57,31 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <main id="main">{children}</main>
       <footer className="bg-ink text-canvas sh-hem-top relative mt-5" style={{ "--hem": "var(--color-ink)" } as React.CSSProperties}>
         <div className="sh-wrap pt-20 pb-10">
-          <div className="grid lg:grid-cols-[1.3fr_1fr] gap-14">
-            <div>
-              {biz.logoId ? null : <img src="/brand/logo-badge.png" alt="" width={467} height={467} loading="lazy" className="w-32 md:w-36 h-auto mb-8" />}
-              <p className="sh-display text-[clamp(2rem,4.6vw,3.2rem)] max-w-[14ch]">Good things grow slowly.</p>
-              <Squiggle className="w-44 mt-5 text-marigold" />
+          <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14">
+            <div className="max-lg:text-center">
+              {biz.logoId ? null : <img src="/brand/logo-badge.png" alt="" width={467} height={467} loading="lazy" className="w-32 md:w-36 h-auto mb-8 max-lg:mx-auto" />}
+              <p className="sh-display text-[clamp(2rem,4.6vw,3.2rem)] max-w-[14ch] max-lg:max-w-none">Good things grow slowly.</p>
+              <Squiggle className="w-44 mt-5 text-marigold max-lg:mx-auto" />
               {features.newsletter ? (
-                <div className="sh-foot-news mt-9">
+                <div className="sh-foot-news mt-9 max-lg:max-w-md max-lg:mx-auto">
                   <p className="mb-3 font-semibold">Hear about new workshops and fresh pieces.</p>
                   <NewsletterForm dark />
                 </div>
               ) : null}
             </div>
-            <div className="grid sm:grid-cols-2 gap-10">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 max-lg:w-full max-lg:max-w-md max-lg:mx-auto">
               <nav aria-label="Footer">
-                <ul className="space-y-1">
+                <ul className="max-lg:grid max-lg:grid-cols-2 max-lg:gap-2.5 lg:space-y-1">
                   {nav.map((n) => (
-                    <li key={n.href}>
-                      <Link href={n.href} className="inline-block py-2 hover:underline underline-offset-4 decoration-marigold decoration-2">
+                    <li key={n.href} className="max-lg:last:odd:col-span-2">
+                      <Link href={n.href} className="inline-block py-2 hover:underline underline-offset-4 decoration-marigold decoration-2 max-lg:grid max-lg:place-items-center max-lg:h-full max-lg:min-h-13 max-lg:px-3 max-lg:leading-tight max-lg:rounded-[20px_16px_22px_15px] max-lg:border-[1.5px] max-lg:border-canvas/35 max-lg:font-semibold max-lg:text-center">
                         {n.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
               </nav>
-              <ul className="space-y-1">
+              <ul className="space-y-1 max-lg:text-center">
                 {biz.location ? <li className="py-2">{biz.location}</li> : null}
                 {biz.email ? (
                   <li>
@@ -107,8 +107,8 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
           </div>
-          <div className="mt-16 pt-6 border-t border-canvas/20 flex flex-wrap items-center gap-x-7 gap-y-1 text-[0.92rem] text-canvas/85">
-            <span>
+          <div className="mt-10 lg:mt-16 pt-6 border-t border-canvas/20 flex flex-wrap items-center max-lg:justify-center gap-x-7 gap-y-1 text-[0.92rem] text-canvas/85">
+            <span className="max-sm:basis-full max-sm:text-center">
               © {new Date().getFullYear()} {biz.name}
             </span>
             <Link href="/policies" className="hover:underline py-2.5">
