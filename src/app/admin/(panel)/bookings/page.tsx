@@ -30,7 +30,7 @@ export default async function BookingsAdmin({ searchParams }: { searchParams: Pr
       <Filters base="/admin/bookings" current={show} options={Object.entries(SHOW).map(([id, s]) => ({ id, label: s.label }))} />
       {rows.length ? (
         <div className="sh-card overflow-x-auto !p-3">
-          <table className="sh-table min-w-[680px]">
+          <table className="sh-table sh-table-guests">
             <thead>
               <tr>
                 <th>Guest</th>
@@ -53,12 +53,12 @@ export default async function BookingsAdmin({ searchParams }: { searchParams: Pr
                     {b.workshop.title}
                     <span className="sh-hint block">{longDate(b.workshop.startsAt, b.workshop.timezone)}</span>
                   </td>
-                  <td>{b.seats}</td>
+                  <td data-label="Seats">{b.seats}</td>
                   <td>
                     {b.amountCents ? money(b.amountCents, b.currency) : "Free"}
                     {b.amountCents ? <span className="sh-hint block">{b.refundedAt ? "Refunded" : b.paidAt ? "Paid" : "Not paid"}</span> : null}
                   </td>
-                  <td>{stamp(b.createdAt, biz.timezone)}</td>
+                  <td data-label="Booked">{stamp(b.createdAt, biz.timezone)}</td>
                   <td>
                     <Status value={b.status} label={BOOKING_LABEL[b.status]} />
                   </td>

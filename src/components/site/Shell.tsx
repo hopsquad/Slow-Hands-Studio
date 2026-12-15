@@ -74,7 +74,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 <ul className="space-y-1">
                   {nav.map((n) => (
                     <li key={n.href}>
-                      <Link href={n.href} className="inline-block py-1.5 hover:underline underline-offset-4 decoration-marigold decoration-2">
+                      <Link href={n.href} className="inline-block py-2 hover:underline underline-offset-4 decoration-marigold decoration-2">
                         {n.label}
                       </Link>
                     </li>
@@ -82,24 +82,24 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 </ul>
               </nav>
               <ul className="space-y-1">
-                {biz.location ? <li className="py-1.5">{biz.location}</li> : null}
+                {biz.location ? <li className="py-2">{biz.location}</li> : null}
                 {biz.email ? (
                   <li>
-                    <a href={`mailto:${biz.email}`} className="inline-block py-1.5 underline underline-offset-4 break-all">
+                    <a href={`mailto:${biz.email}`} className="inline-block py-2 underline underline-offset-4 break-all">
                       {biz.email}
                     </a>
                   </li>
                 ) : null}
                 {biz.phone ? (
                   <li>
-                    <a href={`tel:${biz.phone.replace(/[^\d+]/g, "")}`} className="inline-block py-1.5 underline underline-offset-4">
+                    <a href={`tel:${biz.phone.replace(/[^\d+]/g, "")}`} className="inline-block py-2 underline underline-offset-4">
                       {biz.phone}
                     </a>
                   </li>
                 ) : null}
                 {biz.instagramUrl ? (
                   <li>
-                    <a href={biz.instagramUrl} target="_blank" rel="noreferrer" className="inline-block py-1.5 underline underline-offset-4">
+                    <a href={biz.instagramUrl} target="_blank" rel="noreferrer" className="inline-block py-2 underline underline-offset-4">
                       Instagram
                     </a>
                   </li>
@@ -107,14 +107,14 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
           </div>
-          <div className="mt-16 pt-6 border-t border-canvas/20 flex flex-wrap gap-x-7 gap-y-2 text-[0.92rem] text-canvas/85">
+          <div className="mt-16 pt-6 border-t border-canvas/20 flex flex-wrap items-center gap-x-7 gap-y-1 text-[0.92rem] text-canvas/85">
             <span>
               © {new Date().getFullYear()} {biz.name}
             </span>
-            <Link href="/policies" className="hover:underline">
+            <Link href="/policies" className="hover:underline py-2.5">
               Policies
             </Link>
-            <Link href="/privacy" className="hover:underline">
+            <Link href="/privacy" className="hover:underline py-2.5">
               Privacy
             </Link>
           </div>

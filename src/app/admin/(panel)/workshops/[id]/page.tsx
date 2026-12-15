@@ -40,7 +40,7 @@ export default async function WorkshopAdmin({ params, searchParams }: { params: 
         <Panel title={`Who's coming (${w.capacity - (left ?? 0)} of ${w.capacity} seats)`} className="mb-6">
           {w.bookings.length ? (
             <div className="overflow-x-auto">
-              <table className="sh-table min-w-[560px]">
+              <table className="sh-table sh-table-guests">
                 <thead>
                   <tr>
                     <th>Guest</th>
@@ -59,7 +59,7 @@ export default async function WorkshopAdmin({ params, searchParams }: { params: 
                         </Link>
                         <span className="sh-hint block">{b.customer.phone || b.customer.email}</span>
                       </td>
-                      <td>{b.seats}</td>
+                      <td data-label="Seats">{b.seats}</td>
                       <td>{b.amountCents ? (b.paidAt ? "Paid" : `${money(b.amountCents, b.currency)} to collect`) : "Free"}</td>
                       <td className="max-w-56">{b.notes}</td>
                       <td>
@@ -74,7 +74,7 @@ export default async function WorkshopAdmin({ params, searchParams }: { params: 
             <p className="text-soft">No one yet.</p>
           )}
           <details className="mt-5">
-            <summary className="cursor-pointer font-semibold">Add someone yourself</summary>
+            <summary className="cursor-pointer font-semibold py-2.5">Add someone yourself</summary>
             <form action={addBooking} className="mt-4 grid sm:grid-cols-2 gap-4">
               <input type="hidden" name="workshopId" value={w.id} />
               <Input label="Name" name="name" required maxLength={80} />
@@ -103,7 +103,7 @@ export default async function WorkshopAdmin({ params, searchParams }: { params: 
                     <form action={removeWaitlist}>
                       <input type="hidden" name="id" value={e.id} />
                       <input type="hidden" name="workshopId" value={w.id} />
-                      <button type="submit" className="underline text-[0.9rem] font-semibold cursor-pointer">
+                      <button type="submit" className="underline text-[0.9rem] font-semibold cursor-pointer py-2.5">
                         Take off
                       </button>
                     </form>
@@ -134,8 +134,8 @@ export default async function WorkshopAdmin({ params, searchParams }: { params: 
             </div>
           </Panel>
         </div>
-        <div className="space-y-6">
-          <Panel>
+        <div className="grid gap-6 max-xl:contents">
+          <Panel className="max-xl:order-last">
             <Publish status={w?.status ?? "draft"} sample={w?.sample} />
           </Panel>
           <Panel title="When">

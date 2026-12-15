@@ -144,7 +144,7 @@ function Fan() {
   const px = 200;
   const py = 306;
   return (
-    <g transform="rotate(-8 200 200)">
+    <g transform="translate(46 50) scale(.77) rotate(-8 200 200)">
       {range(n).map((i) => {
         const a = -span / 2 + (span / (n - 1)) * i;
         const [x, y] = at(px, py, 210, a);

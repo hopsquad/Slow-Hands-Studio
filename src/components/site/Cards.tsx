@@ -61,7 +61,7 @@ export function ProductCard({ p, tall = false }: { p: ProductView; tall?: boolea
     <article className="sh-lift relative">
       <div className={`relative overflow-hidden rounded-[34px_28px_36px_26px] ${tall ? "aspect-[4/5]" : "aspect-square"}`}>
         <Picture photo={p.photos[0]} art={p.art} color={p.color} sizes="(min-width: 1024px) 290px, 50vw" className={gone ? "opacity-60" : ""} />
-        <span className="sh-tag absolute bottom-3 left-3">{gone ? "Found a home" : KIND_LABEL[p.kind]}</span>
+        <span className="sh-tag absolute bottom-3 left-3">{gone ? "Found a home" : p.kind === "commission" ? "Custom" : KIND_LABEL[p.kind]}</span>
       </div>
       <h3 className="sh-display text-[1.25rem] leading-tight mt-4">
         <Link href={`/goods/${p.slug}`} className="after:absolute after:inset-0">

@@ -33,7 +33,7 @@ export default async function Home() {
             ))}
           </h1>
           <p className="sh-lead mt-7">{words.heroText}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap gap-3 max-sm:flex-col">
             {features.workshops ? (
               <Link href="/workshops" className="sh-btn sh-btn-main">
                 Explore workshops

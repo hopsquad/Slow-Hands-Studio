@@ -34,8 +34,8 @@ export function PageTitle({ title, text, art, color }: { title: string; text?: s
         <h1 className="sh-display sh-h1 max-w-[12ch]">{title}</h1>
         {text ? <p className="sh-lead mt-6">{text}</p> : null}
       </div>
-      <div className={`sh-${color} w-40 md:w-80 aspect-[4/5] rounded-t-full rounded-b-[30px] grid place-items-center overflow-hidden max-md:order-first rotate-2`}>
-        <Art name={art} className="sh-sway w-[84%]" />
+      <div className={`sh-${color} grid place-items-center overflow-hidden max-md:order-first max-md:w-full max-md:aspect-[16/9] max-md:rounded-[34px_28px_36px_26px] md:w-80 md:aspect-[4/5] md:rounded-t-full md:rounded-b-[30px] md:rotate-2`}>
+        <Art name={art} className="sh-sway w-[50%] md:w-[84%]" />
       </div>
     </section>
   );

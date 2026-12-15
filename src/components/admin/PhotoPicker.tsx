@@ -49,13 +49,13 @@ export function PhotoPicker({ name, initial, max = 8, label, hint }: { name: str
             <img src={`/api/img/${id}?s=small`} alt="" className={`w-28 h-28 rounded-2xl bg-sand ${max === 1 ? "object-contain" : "object-cover"}`} />
             <div className="flex justify-between text-[0.85rem] font-semibold mt-1">
               {i > 0 ? (
-                <button type="button" className="underline py-1" onClick={() => setIds((x) => [id, ...x.filter((y) => y !== id)])}>
+                <button type="button" className="underline py-2.5" onClick={() => setIds((x) => [id, ...x.filter((y) => y !== id)])}>
                   Make first
                 </button>
               ) : (
-                <span className="py-1 text-soft">{max > 1 ? "Cover" : ""}</span>
+                <span className="py-2.5 text-soft">{max > 1 ? "Cover" : ""}</span>
               )}
-              <button type="button" className="underline py-1" onClick={() => setIds((x) => x.filter((y) => y !== id))}>
+              <button type="button" className="underline py-2.5" onClick={() => setIds((x) => x.filter((y) => y !== id))}>
                 Remove
               </button>
             </div>

@@ -3,7 +3,7 @@ import { ART_LABEL, ARTS, COLOR_LABEL, COLORS, PAID_METHODS, STATUS_LABEL } from
 
 export function Title({ children, note, action }: { children: React.ReactNode; note?: string; action?: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
+    <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
       <div>
         <h1 className="sh-display text-[clamp(2rem,4vw,2.9rem)]">{children}</h1>
         {note ? <p className="text-soft mt-2 max-w-[62ch]">{note}</p> : null}
@@ -117,7 +117,7 @@ export function Filters({ base, current, options }: { base: string; current: str
   return (
     <div className="flex gap-2 flex-wrap mb-6">
       {options.map((o) => (
-        <Link key={o.id} href={`${base}?show=${o.id}`} aria-current={o.id === current ? "true" : undefined} className="px-4 py-2 rounded-2xl bg-sand font-semibold text-[0.95rem] aria-[current=true]:bg-ink aria-[current=true]:text-canvas">
+        <Link key={o.id} href={`${base}?show=${o.id}`} aria-current={o.id === current ? "true" : undefined} className="px-4 py-2.5 rounded-2xl bg-sand font-semibold text-[0.95rem] aria-[current=true]:bg-ink aria-[current=true]:text-canvas">
           {o.label}
         </Link>
       ))}

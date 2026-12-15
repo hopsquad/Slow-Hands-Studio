@@ -53,8 +53,8 @@ export default async function ProductAdmin({ params, searchParams }: { params: P
             <VariantRows initial={(p?.variants ?? []).map((v) => ({ id: v.id, name: v.name, price: dollars(v.priceCents), stock: v.stock }))} />
           </Panel>
         </div>
-        <div className="space-y-6">
-          <Panel>
+        <div className="grid gap-6 max-xl:contents">
+          <Panel className="max-xl:order-last">
             <Publish status={p?.status ?? "draft"} sample={p?.sample} />
           </Panel>
           <Panel title="Price and stock">

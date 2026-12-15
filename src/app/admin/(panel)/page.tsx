@@ -104,10 +104,10 @@ export default async function AdminHome({ searchParams }: { searchParams: FlashP
         <div className="space-y-6">
           {setup.length ? (
             <Panel title="Finish setting up">
-              <ul className="space-y-2.5">
+              <ul className="space-y-1">
                 {setup.map((s) => (
                   <li key={s.text}>
-                    <Link href={s.href} className="sh-link">
+                    <Link href={s.href} className="sh-link block py-2">
                       {s.text}
                     </Link>
                   </li>

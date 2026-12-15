@@ -34,7 +34,7 @@ export default async function AboutPage() {
         </div>
         <h2 className="sh-display sh-h2 mt-24 mb-10">What our hands have been up to</h2>
         <MadeSoFar />
-        <div className="mt-16 flex flex-wrap gap-3">
+        <div className="mt-16 flex flex-wrap gap-3 max-sm:flex-col">
           {features.workshops ? (
             <Link href="/workshops" className="sh-btn sh-btn-main">
               Come create with us
