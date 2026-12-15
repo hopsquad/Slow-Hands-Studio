@@ -5,7 +5,7 @@ const db = new PrismaClient();
 const TZ = "America/Tijuana";
 
 // Runs on every deploy but only ever fills an empty site once. Everything here is marked as an example,
-// shows an Example tag, can't take money, and is removed with one button on the admin home page.
+// says so on its booking or order form, can't take money, and is removed with one button on the admin home page.
 
 // A Friday some weeks out, at an hour in the studio's timezone.
 function friday(weeks: number, hour: number): Date {

@@ -57,7 +57,7 @@ export default async function BookingPage({ params, searchParams }: Props) {
             </span>
           </p>
         </div>
-        {w.sample ? <p className="sh-flash mt-5">This was a try-out on an example workshop, so there's no real seat.</p> : null}
+        {w.sample ? <p className="sh-flash mt-5">Booking isn't open for this workshop yet, so this was a try-out and no seat is saved.</p> : null}
         <div className="mt-7 flex flex-wrap gap-3">
           {ok ? (
             <a href={`/api/ics/${b.ref}?t=${b.token}`} className="sh-btn sh-btn-main">

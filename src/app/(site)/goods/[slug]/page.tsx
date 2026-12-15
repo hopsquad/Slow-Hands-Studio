@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: Props) {
             {p.ships ? <li>Ships for {p.shippingCents ? money(p.shippingCents, p.currency) : "free"}</li> : null}
           </ul>
           <div className="sh-card !p-6 md:!p-8">
-            {p.sample ? <p className="sh-flash mb-6">This is an example piece. Go ahead and try the form. Nothing is charged.</p> : null}
+            {p.sample ? <p className="sh-flash mb-6">This piece isn't for sale yet. You can try the form, but nothing is ordered or charged.</p> : null}
             {gone ? (
               <>
                 <p className="sh-display sh-h3 mb-2">This one found its person.</p>

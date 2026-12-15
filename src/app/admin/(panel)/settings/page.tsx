@@ -21,7 +21,7 @@ export default async function SettingsAdmin({ searchParams }: { searchParams: Fl
             <Input label="Your name" name="founderName" defaultValue={b.founderName} maxLength={60} hint="Signs your story" />
             <Input label="Tagline" name="tagline" defaultValue={b.tagline} maxLength={120} className="sm:col-span-2" />
             <div className="sm:col-span-2">
-              <PhotoPicker name="logoId" initial={[b.logoId]} max={1} label="Logo" hint="A PNG with a clear background looks best" />
+              <PhotoPicker name="logoId" initial={[b.logoId]} max={1} label="Logo" hint="Your logo is already on the site. Add one here only to replace it" />
             </div>
           </div>
         </Panel>

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { galleryPhotos, photosById } from "@/lib/server/media";
-import { hasSamples } from "@/lib/server/catalog";
 import { getAnnouncement, getBusiness, getFeatures } from "@/lib/server/settings";
 import type { Business, Features } from "@/lib/site";
 import { Squiggle } from "../Art";
@@ -20,14 +19,16 @@ export async function galleryReady(features: Features): Promise<boolean> {
   }
 }
 
+// A logo uploaded in Settings wins over the built-in one.
 export async function Logo({ biz, big = false }: { biz: Business; big?: boolean }) {
+  const size = `${big ? "h-32" : "h-14 md:h-[4.5rem]"} w-auto`;
   const photo = biz.logoId ? (await photosById([biz.logoId]).catch(() => new Map())).get(biz.logoId) : undefined;
-  if (photo) return <PhotoImg photo={{ ...photo, alt: biz.name }} sizes="220px" eager className={`${big ? "h-28" : "h-13 md:h-16"} w-auto`} />;
-  return <span className={`sh-hand block leading-none ${big ? "text-6xl" : "text-[2.1rem] md:text-[2.4rem]"}`}>{biz.name.replace(/ studio$/i, "").toLowerCase()}</span>;
+  if (photo) return <PhotoImg photo={{ ...photo, alt: biz.name }} sizes="220px" eager className={size} />;
+  return <img src="/brand/logo.png" alt={biz.name} width={418} height={216} className={size} />;
 }
 
 export async function SiteShell({ children }: { children: React.ReactNode }) {
-  const [biz, features, news, samples] = await Promise.all([getBusiness(), getFeatures(), getAnnouncement(), hasSamples()]);
+  const [biz, features, news] = await Promise.all([getBusiness(), getFeatures(), getAnnouncement()]);
   const nav: NavItem[] = [
     features.workshops && { href: "/workshops", label: "Workshops" },
     features.goods && { href: "/goods", label: "Handmade goods" },
@@ -42,7 +43,6 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-canvas focus:px-5 focus:py-3 focus:rounded-2xl">
         Skip to content
       </a>
-      {samples ? <p className="bg-ink text-canvas text-center text-[0.92rem] py-2 px-5">Preview site. The workshops and goods marked Example aren't real yet.</p> : null}
       {news.on && news.text ? (
         <p className="sh-marigold text-center font-semibold py-2.5 px-5">
           {news.text}{" "}
@@ -59,6 +59,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="sh-wrap pt-20 pb-10">
           <div className="grid lg:grid-cols-[1.3fr_1fr] gap-14">
             <div>
+              {biz.logoId ? null : <img src="/brand/logo-badge.png" alt="" width={467} height={467} loading="lazy" className="w-32 md:w-36 h-auto mb-8" />}
               <p className="sh-display text-[clamp(2rem,4.6vw,3.2rem)] max-w-[14ch]">Good things grow slowly.</p>
               <Squiggle className="w-44 mt-5 text-marigold" />
               {features.newsletter ? (

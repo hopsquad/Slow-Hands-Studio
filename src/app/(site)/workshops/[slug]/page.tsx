@@ -114,7 +114,7 @@ export default async function WorkshopPage({ params }: Props) {
             <h2 className="sh-display sh-h3">{open ? "Save your spot" : seatsLine(w)}</h2>
             {open ? <span className="sh-status sh-status-wait">{seatsLine(w)}</span> : null}
           </div>
-          {w.sample ? <p className="sh-flash mb-6">This is an example workshop. Go ahead and try the form. No real seat is saved and nothing is charged.</p> : null}
+          {w.sample ? <p className="sh-flash mb-6">Booking isn't open for this one yet. You can try the form, but no seat is saved and nothing is charged.</p> : null}
           {open ? (
             <BookingForm slug={w.slug} requestKey={randomUUID()} priceCents={w.priceCents} currency={w.currency} maxSeats={Math.min(MAX_SEATS, w.left)} online={Boolean(keys.stripeSecretKey) && !w.sample} paymentNote={biz.paymentNote} />
           ) : w.state === "full" && features.waitlist ? (

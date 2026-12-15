@@ -56,4 +56,4 @@ One web service from this repo plus the Postgres plugin. `railway.json` sets the
 
 ## Before going public
 
-The first deploy adds example workshops and goods. They are tagged Example, cannot take money, and come off with one button on the admin home page. The site stays hidden from Google until Settings, "Let Google find this site" is ticked.
+The first deploy adds example workshops and goods. Their booking and order forms say they aren't open yet, they cannot take money, and come off with one button on the admin home page. The site stays hidden from Google until Settings, "Let Google find this site" is ticked.

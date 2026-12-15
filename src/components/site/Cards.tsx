@@ -23,7 +23,6 @@ export function WorkshopCard({ w, waitlist }: { w: WorkshopView; waitlist: boole
           <span className="sh-display block text-[2.5rem] my-0.5">{dayNum(w.startsAt, w.timezone)}</span>
           <span className="block text-[0.82rem] font-semibold">{monthShort(w.startsAt, w.timezone)}</span>
         </div>
-        {w.sample ? <span className="sh-tag absolute top-4 right-4">Example</span> : null}
       </div>
       <div className="flex flex-col flex-1 p-6">
         <h3 className="sh-display sh-h3">
@@ -63,7 +62,6 @@ export function ProductCard({ p, tall = false }: { p: ProductView; tall?: boolea
       <div className={`relative overflow-hidden rounded-[34px_28px_36px_26px] ${tall ? "aspect-[4/5]" : "aspect-square"}`}>
         <Picture photo={p.photos[0]} art={p.art} color={p.color} sizes="(min-width: 1024px) 290px, 50vw" className={gone ? "opacity-60" : ""} />
         <span className="sh-tag absolute bottom-3 left-3">{gone ? "Found a home" : KIND_LABEL[p.kind]}</span>
-        {p.sample ? <span className="sh-tag absolute top-3 right-3">Example</span> : null}
       </div>
       <h3 className="sh-display text-[1.25rem] leading-tight mt-4">
         <Link href={`/goods/${p.slug}`} className="after:absolute after:inset-0">

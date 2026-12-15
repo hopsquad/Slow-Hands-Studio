@@ -60,7 +60,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
             {o.refundedAt ? `Refunded ${money(o.refundedCents, o.currency)}. ` : o.paidAt ? "Paid, thank you. " : ""}Reference {o.ref}
           </p>
         </div>
-        {o.sample ? <p className="sh-flash mt-5">This was a try-out on an example piece, so nothing is on its way.</p> : null}
+        {o.sample ? <p className="sh-flash mt-5">This piece isn't for sale yet, so this was a try-out and nothing is on its way.</p> : null}
         <div className="mt-7 flex flex-wrap gap-3">
           {o.status === "pending" && payUrl ? (
             <a href={payUrl} className="sh-btn sh-btn-main">

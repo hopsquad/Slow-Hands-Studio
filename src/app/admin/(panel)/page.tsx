@@ -25,7 +25,6 @@ export default async function AdminHome({ searchParams }: { searchParams: FlashP
   ]);
   const left = await seatsLeft(workshops);
   const setup = [
-    !biz.logoId && { href: "/admin/settings", text: "Add your logo" },
     !words.heroPhotoId && { href: "/admin/words", text: "Add a photo to the top of the home page" },
     !words.founderPhotoId && { href: "/admin/words", text: "Add a photo of you, and make the story your own" },
     photos < 3 && { href: "/admin/photos", text: "Add a few photos to the gallery" },
@@ -62,7 +61,7 @@ export default async function AdminHome({ searchParams }: { searchParams: FlashP
       {samples ? (
         <div className="sh-lavender rounded-3xl p-6 mb-8 flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-[56ch]">
-            <strong>The site has {samples} examples on it.</strong> Use them to see how things work, or edit one to make it yours. This button removes them, along with any try-out bookings and orders.
+            <strong>The site has {samples} examples on it.</strong> Guests only see that when they open one to book or buy. Use them to see how things work, or edit one to make it yours. This button removes them, along with any try-out bookings and orders.
           </p>
           <form action={clearExamples}>
             <button type="submit" className="sh-btn sh-btn-dark sh-btn-sm">

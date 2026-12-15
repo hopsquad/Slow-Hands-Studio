@@ -57,12 +57,3 @@ export async function productBySlug(slug: string): Promise<ProductView | null> {
 }
 
 export const testimonials = () => orEmpty("testimonials", () => db.testimonial.findMany({ where: { visible: true }, orderBy: [{ sort: "asc" }, { createdAt: "desc" }], take: 9 }));
-
-export async function hasSamples(): Promise<boolean> {
-  try {
-    const [w, p] = await Promise.all([db.workshop.count({ where: { sample: true, status: "published" } }), db.product.count({ where: { sample: true, status: "published" } })]);
-    return w + p > 0;
-  } catch {
-    return false;
-  }
-}
